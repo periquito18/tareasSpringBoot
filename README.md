@@ -1,35 +1,35 @@
 # CRUD MVC con Thymeleaf — RA3
 
 ## 1) Datos del alumno/a
-- Entidad elegida (ej. Producto, Libro...):
+- Entidad elegida : Libro
 
 ## 2) Repositorio (fork) y gestión de versiones
 - Repositorio base: https://github.com/profeInformatica101/tareasSpringBoot
-- Enlace a MI fork: [PON AQUÍ EL ENLACE CUANDO LO CREES]
+- Enlace a MI fork: https://github.com/periquito18/tareasSpringBoot
 - Nº de commits realizados: (mínimo 5)
 
 ## 3) Arquitectura
 Explica brevemente cómo has organizado:
-- Controller:
-- Service:
-- Repository:
-- Entity:
+- Controller: LibroController (Se encarga de gestionar las peticiones HTTP (GET y POST) del usuario)
+- Service: LibroService (Contiene la lógica de negocio de la aplicación)
+- Repository: LibroRepository (Es una interfaz que extiende de JpaRepository<Libro, Long> --> Spring Data JPA)
+- Entity: Libro
 
 ## 4) Base de datos elegida (marca una)
-- [ ] H2
+- [X] H2
 - [ ] MySQL
 - [ ] PostgreSQL
 
 ## 5) Configuración de la base de datos
 ### 5.1 Dependencias añadidas
 (Indica la dependencia del driver que has usado)
+- 
 
 ### 5.2 application.properties / application.yml
 (Pega aquí tu configuración SIN contraseñas reales si es necesario)
 
 ### 5.3 Pasos para crear la BD (si aplica)
-- MySQL: CREATE DATABASE ...
-- PostgreSQL: createdb ...
+- H2: Base de datos en memoria
 
 ## 6) Cómo ejecutar el proyecto
 1. Requisitos (Java versión, Maven/Gradle, DB instalada si aplica)
