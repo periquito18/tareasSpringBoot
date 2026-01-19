@@ -1,6 +1,8 @@
 # CRUD MVC con Thymeleaf — RA3
 
 ## 1) Datos del alumno/a
+- Sergio Mate Palacios
+- 2º DAW
 - Entidad elegida : Libro
 
 ## 2) Repositorio (fork) y gestión de versiones
