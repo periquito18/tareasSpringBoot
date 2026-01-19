@@ -7,13 +7,17 @@ import jakarta.persistence.*;
 public class Libro {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 	
 	@Column(nullable = false, length = 100)
 	private String titulo;
 	private String autor;
 
-	public Libro(Integer id, String titulo, String autor) {
+	public Libro() {
+		super();
+	}
+
+	public Libro(Long id, String titulo, String autor) {
 		super();
 		this.id = id;
 		this.titulo = titulo;
@@ -21,10 +25,10 @@ public class Libro {
 	}
 	
 	//Getters y Setters
-	public Integer getId() {
+	public Long getId() {
 		return id;
 	}
-	public void setId(Integer id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 	public String getTitulo() {

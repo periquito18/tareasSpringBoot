@@ -6,8 +6,8 @@ import com.crud.jpa.entidad.Libro;
 
 public interface LibroServicio {
 	List<Libro> obtenerLibros();
-	Libro obtenerLibroPorId(int id);
+	Libro obtenerLibroPorId(Long id);
 	void agregarLibro(Libro libro);
 	void actualizarLibro(Libro libro);
-	void eliminarLibro(int id);
+	void eliminarLibro(Long id);
 }

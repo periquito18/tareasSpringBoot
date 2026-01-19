@@ -1,50 +1,47 @@
 package com.crud.jpa.servicio;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import com.crud.jpa.entidad.Libro;
+import com.crud.jpa.repositorio.LibroRepositorio;
 
 /**
  * FAKE SERVICIO
  */
 @Service
+@Profile("jpa") //Esta clase SOLO se activa si el perfil "jpa" está activo
 public class LibroServicioImpl implements LibroServicio{
 
-	private final List<Libro> listaLibros = new ArrayList<>();
-    private int cont_id = 1;
-	
-    public LibroServicioImpl() {
-        agregarLibro(new Libro(0, "Pan", "Alimentación"));
-        agregarLibro(new Libro(0, "Leche", "Alimentación"));
-        agregarLibro(new Libro(0,  "Café Molido", "Alimentación"));
-        agregarLibro(new Libro(0,  "Auriculares", "Electrónica"));
-    }
+	@Autowired
+	private LibroRepositorio repository;
     
+    @Override
 	public List<Libro> obtenerLibros() {
-		return listaLibros;
+    	return repository.findAll();
 	}
 
-	public Libro obtenerLibroPorId(int id) {
-		return listaLibros.stream().filter(l -> l.getId() == id).findFirst().orElse(null);
+    @Override
+	public Libro obtenerLibroPorId(Long id) {
+    	return repository.findById(id).orElse(null);
 	}
 
+    @Override
 	public void agregarLibro(Libro libro) {
-		libro.setId(cont_id++);
-		listaLibros.add(libro);
+    	repository.save(libro);
 	}
 
 	@Override
 	public void actualizarLibro(Libro libro) {
 		eliminarLibro(libro.getId());
-		listaLibros.add(libro);
+		repository.save(libro);
 	}
 
 	@Override
-	public void eliminarLibro(int id) {
-		listaLibros.removeIf(l -> l.getId() == id);
+	public void eliminarLibro(Long id) {
+		repository.deleteById(id);
 	}
-
 }
