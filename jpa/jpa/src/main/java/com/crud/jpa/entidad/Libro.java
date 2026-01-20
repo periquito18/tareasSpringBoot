@@ -1,16 +1,22 @@
 package com.crud.jpa.entidad;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "libros")
+//@Data
 public class Libro {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 	
-	@Column(nullable = false, length = 100)
+	@NotBlank(message = "El título es obligatorio") // Validacion Java
+	@Column(name = "titulo", nullable = false, length = 100) // Restriccion SQL
 	private String titulo;
+	
+	@NotBlank(message = "El autor es obligatorio")
+	@Column(name = "autor", nullable = false, length = 100)
 	private String autor;
 
 	public Libro() {

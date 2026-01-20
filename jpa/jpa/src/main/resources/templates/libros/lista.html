@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Libro</title>
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0" th:text="${libro.id == null} ? 'Nuevo Libro' : 'Editar Libro'"></h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- El action decide si va a POST /libros (crear) o POST /libros/{id} (editar) -->
+                        <form th:action="${libro.id == null} ? @{/libros} : @{/libros/{id}(id=${libro.id})}" th:object="${libro}" method="post">
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Título</label>
+                                <input type="text" th:field="*{titulo}" class="form-control" th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Autor</label>
+                                <input type="text" th:field="*{autor}" class="form-control" th:classappend="${#fields.hasErrors('autor')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Año de Publicación</label>
+                                <input type="number" th:field="*{anioPublicacion}" class="form-control" th:classappend="${#fields.hasErrors('anioPublicacion')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('anioPublicacion')}" th:errors="*{anioPublicacion}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                                <a th:href="@{/libros}" class="btn btn-secondary">Volver al listado</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

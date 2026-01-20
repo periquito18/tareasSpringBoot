@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Libro</title>
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card mx-auto shadow" style="max-width: 500px;">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0">Información del Libro</h3>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>ID:</strong> <span th:text="${libro.id}"></span></li>
+                <li class="list-group-item"><strong>Título:</strong> <span th:text="${libro.titulo}"></span></li>
+                <li class="list-group-item"><strong>Autor:</strong> <span th:text="${libro.autor}"></span></li>
+                <li class="list-group-item"><strong>Año:</strong> <span th:text="${libro.anioPublicacion}"></span></li>
+            </ul>
+            <div class="card-footer text-center">
+                <a th:href="@{/libros}" class="btn btn-primary">Regresar</a>
+                <a th:href="@{/libros/{id}/editar(id=${libro.id})}" class="btn btn-warning">Editar</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
