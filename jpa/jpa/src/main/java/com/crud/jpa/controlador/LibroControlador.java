@@ -28,18 +28,19 @@ public class LibroControlador {
 		this.servicio = servicio;
 	 }
 	
-	/* RUTAS MVC */
+	/*
+	 * IMPORTANTE: Este método responde a http://localhost:9000/libros
+       Si entras a la raíz /, dará el error 404 a menos que se cree un IndexController.
+	 */
 	
-	@GetMapping("/")
-	public String index() {
-	    return "redirect:/libros";
-	}
+	/* RUTAS MVC */
 	
 	/*	=====================
 	   	LISTADO LIBROS
 	  	=====================	*/
 	
-	@GetMapping("/libros")
+	//@GetMapping("/libros")
+	@GetMapping
     public String listado(Model model) {
 		model.addAttribute("libros", servicio.obtenerLibros());
         //List<Libro> productos = servicio.obtenerLibros();
@@ -47,7 +48,8 @@ public class LibroControlador {
         return "libros/lista"; // Devuelve lista.html
     }
 
-    @GetMapping("/libros/{id}")
+    //@GetMapping("/libros/{id}")
+	@GetMapping("/{id}")
     public String obtenerLibros(@PathVariable Long id, Model model) {
         Libro l = servicio.obtenerLibroPorId(id);
         model.addAttribute("libro", l);
@@ -77,7 +79,7 @@ public class LibroControlador {
      * 
      */
     
-    @PostMapping
+    @PostMapping("/nuevo")
     public String crear(@Valid @ModelAttribute Libro libro, BindingResult result, RedirectAttributes flash) {
         
         // 1. Si hay errores de validación (ej: título vacío), vuelve al formulario
@@ -99,7 +101,7 @@ public class LibroControlador {
    		EDICION LIBRO
   		=====================	*/
     
-    @GetMapping("/{id}/editar")
+    @GetMapping("/editar/{id}")
     public String formularioEditar(@PathVariable Long id, Model model) {
         Libro l = servicio.obtenerLibroPorId(id);
         model.addAttribute("libro", l);
@@ -112,10 +114,10 @@ public class LibroControlador {
     
     // Nota: Los formularios HTML estándar solo soportan GET y POST. 
     // Por eso usamos el ID en el cuerpo o la URL vía POST.
-    @PostMapping("/{id}")
+    @PostMapping("/editar/{id}")
     public String actualizar(@PathVariable Long id, @ModelAttribute Libro libro) {
         libro.setId(id); // Aseguramos que se actualice el registro correcto
-        servicio.agregarLibro(libro);
+        servicio.actualizarLibro(libro);
         return "redirect:/libros"; //
     }
 	
@@ -123,8 +125,8 @@ public class LibroControlador {
 		ELIMINACION LIBRO
 		=====================	*/
     
-    @PostMapping("/{id}/borrar")
-    public String borrar(@PathVariable Long id) {
+    @PostMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id) {
         servicio.eliminarLibro(id);
         return "redirect:/libros"; //
     }

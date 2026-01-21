@@ -16,11 +16,11 @@ public class LibroServicioListImpl implements LibroServicio{
 	private Long cont_id = (long) 1;
 	
 	public LibroServicioListImpl() {
-		agregarLibro(new Libro((long) 0, "Pan", "Alimentación"));
-      	agregarLibro(new Libro((long) 0, "Leche", "Alimentación"));
-      	agregarLibro(new Libro((long) 0,  "Café Molido", "Alimentación"));
-      	agregarLibro(new Libro((long) 0,  "Auriculares", "Electrónica"));
-    }
+	    agregarLibro(new Libro(0L, "El Quijote", "Miguel de Cervantes"));
+	    agregarLibro(new Libro(0L, "Cien Años de Soledad", "Gabriel García Márquez"));
+	    agregarLibro(new Libro(0L, "1984", "George Orwell"));
+	    agregarLibro(new Libro(0L, "El Principito", "Antoine de Saint-Exupéry"));
+	}
 	
 	@Override
 	public List<Libro> obtenerLibros() {
@@ -29,7 +29,7 @@ public class LibroServicioListImpl implements LibroServicio{
 
     @Override
 	public Libro obtenerLibroPorId(Long id) {
-		return listaLibros.stream().filter(l -> l.getId() == id).findFirst().orElse(null);
+		return listaLibros.stream().filter(l -> l.getId().equals(id)).findFirst().orElse(null);
 	}
 
     @Override
@@ -37,15 +37,27 @@ public class LibroServicioListImpl implements LibroServicio{
 		libro.setId(cont_id++);
 		listaLibros.add(libro);
 	}
-
+	
 	@Override
 	public void actualizarLibro(Libro libro) {
-		eliminarLibro(libro.getId());
+	    for (int i = 0; i < listaLibros.size(); i++) {
+	        if (listaLibros.get(i).getId().equals(libro.getId())) {
+	            listaLibros.set(i, libro);  //Actualiza en la misma posición
+	            return;
+	        }
+	    }
+	}
+	
+	/*
+	@Override
+	public void actualizarLibro(Libro libro) {
+		//eliminarLibro(libro.getId());
 		listaLibros.add(libro);
 	}
+	*/
 
 	@Override
 	public void eliminarLibro(Long id) {
-		listaLibros.removeIf(l -> l.getId() == id);
+		listaLibros.removeIf(l -> l.getId().equals(id));
 	}
 }

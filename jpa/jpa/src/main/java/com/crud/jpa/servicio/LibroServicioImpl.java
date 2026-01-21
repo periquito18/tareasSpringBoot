@@ -2,7 +2,7 @@ package com.crud.jpa.servicio;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +16,13 @@ import com.crud.jpa.repositorio.LibroRepositorio;
 @Profile("jpa") //Esta clase SOLO se activa si el perfil "jpa" está activo
 public class LibroServicioImpl implements LibroServicio{
 
-	@Autowired
+	//@Autowired
 	private LibroRepositorio repository;
+	
+	// Constructor
+    public LibroServicioImpl(LibroRepositorio repository) {
+        this.repository = repository;
+    }
     
     @Override
 	public List<Libro> obtenerLibros() {
@@ -36,7 +41,7 @@ public class LibroServicioImpl implements LibroServicio{
 
 	@Override
 	public void actualizarLibro(Libro libro) {
-		eliminarLibro(libro.getId());
+		//eliminarLibro(libro.getId());
 		repository.save(libro);
 	}
 
