@@ -14,26 +14,30 @@ import com.crud.jpa.repositorio.LibroRepositorio;
 import com.github.javafaker.Faker;
 
 @Configuration
-@Profile("jpa") // Solo se ejecuta si usas la base de datos
+@Profile("jpa")
 public class DataInitializerFaker {
-	
-	private static final Logger logger = Logger.getLogger(DataInitializerFaker.class.getName());
-	
-	@Bean
+    
+    private static final Logger logger = Logger.getLogger(DataInitializerFaker.class.getName());
+    
+    @Bean
     CommandLineRunner initDatabase(LibroRepositorio repositorio) {
         return args -> {
-            Faker faker = new Faker();
-            logger.info("Inicializando base de datos con libros de prueba...");
-            
-            for (int i = 0; i < 10; i++) {
-                Libro l = new Libro();
-                l.setTitulo(faker.book().title());
-                l.setAutor(faker.book().author());
-                repositorio.save(l);
+            // Solo insertamos si la base de datos está vacía para no duplicar en cada reinicio
+            if (repositorio.count() == 0) {
+                Faker faker = new Faker();
+                int totalLibros = 50; // Aumentamos a 50 para probar varias páginas
+                
+                logger.info("Inicializando base de datos con " + totalLibros + " libros de prueba...");
+                
+                for (int i = 0; i < totalLibros; i++) {
+                    Libro l = new Libro();
+                    l.setTitulo(faker.book().title());
+                    l.setAutor(faker.book().author());
+                    repositorio.save(l);
+                }
+                
+                logger.info("Se han creado " + totalLibros + " libros de prueba con éxito");
             }
-            
-            logger.info("Se han creado 10 libros de prueba");
         };
     }
-	
 }
