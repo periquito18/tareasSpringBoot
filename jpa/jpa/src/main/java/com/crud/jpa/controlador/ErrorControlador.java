@@ -44,6 +44,9 @@ public class ErrorControlador implements ErrorController {
             if (statusCode == HttpStatus.NOT_FOUND.value()) {
                 errorPage = "error/404";
                 mensajeUsuario = "Lo sentimos, la página que buscas no existe.";
+            } else if (statusCode == HttpStatus.FORBIDDEN.value()) { 
+    			errorPage = "error/403";
+    			mensajeUsuario = "No tienes permiso para acceder a este recurso.";
             } else if (statusCode == HttpStatus.INTERNAL_SERVER_ERROR.value()) {
                 errorPage = "error/500";
                 mensajeUsuario = "Error interno en el servidor. Lo estamos revisando.";
