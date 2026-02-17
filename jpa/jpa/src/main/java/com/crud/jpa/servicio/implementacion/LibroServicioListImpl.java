@@ -1,12 +1,16 @@
-package com.crud.jpa.servicio;
+package com.crud.jpa.servicio.implementacion;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.crud.jpa.entidad.Libro;
+import com.crud.jpa.servicio.LibroServicio;
 
 @Service
 @Profile("memoria") //Esta clase SOLO se activa si el perfil "memoria" está activo
@@ -60,4 +64,17 @@ public class LibroServicioListImpl implements LibroServicio{
 	public void eliminarLibro(Long id) {
 		listaLibros.removeIf(l -> l.getId().equals(id));
 	}
+	
+	  @Override
+	    public Page<Libro> obtenerLibrosPagina(Pageable pageable) {
+	        int start = (int) pageable.getOffset();
+	        int end = Math.min((start + pageable.getPageSize()), listaLibros.size());
+	        
+	        // Si el inicio es mayor que el tamaño de la lista, devolvemos página vacía
+	        if (start > listaLibros.size()) {
+	            return new PageImpl<>(new ArrayList<>(), pageable, listaLibros.size());
+	        }
+	        
+	        return new PageImpl<>(listaLibros.subList(start, end), pageable, listaLibros.size());
+	    }
 }

@@ -9,4 +9,12 @@ public class IndexControlador {
 	    public String index() {
 	        return "redirect:/libros"; // Redirige automáticamente al entrar en localhost:9000
 	    }
+	 
+	 /*  =====================
+	    CONTROL DE ACCESO DENEGADO
+	    =====================   */
+	@GetMapping("/error/403")
+	public String accesoDenegado() {
+	    return "libros/error/403"; // Busca el archivo en templates/libros/error/403.html
+	}
 }

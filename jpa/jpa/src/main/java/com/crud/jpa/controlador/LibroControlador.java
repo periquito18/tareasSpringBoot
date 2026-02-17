@@ -1,5 +1,8 @@
 package com.crud.jpa.controlador;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 //import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -41,12 +44,22 @@ public class LibroControlador {
 	
 	//@GetMapping("/libros")
 	@GetMapping
+	public String listado(Model model, @PageableDefault(size = 10) Pageable pageable) {
+	    Page<Libro> paginaLibros = servicio.obtenerLibrosPagina(pageable);
+	    
+	    model.addAttribute("libros", paginaLibros.getContent()); // Los datos de la tabla
+	    model.addAttribute("pagina", paginaLibros);              // Los metadatos (total, actual, etc.)
+	    return "libros/lista";
+	}
+	/*
+	@GetMapping
     public String listado(Model model) {
 		model.addAttribute("libros", servicio.obtenerLibros());
         //List<Libro> productos = servicio.obtenerLibros();
         //model.addAttribute("listaProductos", productos);
         return "libros/lista"; // Devuelve lista.html
     }
+    */
 
     //@GetMapping("/libros/{id}")
 	@GetMapping("/{id}")
